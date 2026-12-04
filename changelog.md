@@ -2,6 +2,15 @@
 
 Thank you for choosing Smart Sleep! We're constantly making changes and improvements to enhance your experience. To stay updated with the latest features and improvements, please keep your updates turned on.
 
+
+
+## 0.8.3
+
+* 3 new exclusive themes for Plus users 🥳 (more coming soon).
+* Improved the Calculator screen.
+* Various enhancements and refinements throughout the app.
+* Fixed a bug that stop timer did not work correctly.
+
 ## 0.8.2
 
 * New Feature: Added a brand-new floating navigation bar option, available for all users! 😎
