@@ -1,6 +1,12 @@
 name: Smart Sleep
-title: null
-description: Sleep better - Work better
-remote_theme: pages-themes/cayman@v0.2.0
+title: Smart Sleep — Sleep Cycle Calculator, Sounds, Nap & Alarm
+description: Sleep better - Work better. Calculate optimal sleep cycles, fall asleep to calming nature sounds, power nap, and wake up gently.
+url: "https://sleep.lkonle.cc"
+baseurl: ""
+lang: en-US
 plugins:
-- jekyll-remote-theme # add this line to the plugins list if you already have one
+  - jekyll-seo-tag
+exclude:
+  - strings
+  - LICENSE
+  - README.md

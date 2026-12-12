@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sleep — Sleep Cycle Calculator, Sounds, Nap &amp; Alarm</title>
+    <meta name="description" content="Smart Sleep is an Android app that calculates optimal sleep cycles, plays calming nature sounds, times power naps, and wakes you up gently.">
+    <meta name="theme-color" content="#146EE6">
+    <meta property="og:title" content="Smart Sleep — Sleep better, work better">
+    <meta property="og:description" content="Calculate ideal bedtimes and wake-up times, relax with nature sounds, take refreshing naps, and wake gently with Smart Sleep for Android.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sleep.lkonle.cc/">
+    <meta property="og:image" content="https://sleep.lkonle.cc/screenshots/p1.png">
+    <link rel="canonical" href="https://sleep.lkonle.cc/">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" href="icon-playstore.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('smartsleep-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (prefersDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Smart Sleep Home">
+          <img src="icon-playstore.png" alt="Smart Sleep icon" width="36" height="36" class="brand-icon">
+          <span class="brand-text">
+            <strong>Smart Sleep</strong>
+            <span>Sleep better · Work better</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#calculator">Calculator</a>
+          <a href="#sounds">Gentle Wake</a>
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#plus">Smart Sleep+</a>
+          <a href="changelog">Changelog</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <a class="btn btn-primary btn-sm header-cta" href="https://play.google.com/store/apps/details?id=com.lkonlesoft.smartsleep" target="_blank" rel="noopener noreferrer">
+            Get App
+          </a>
+
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <a href="#calculator">Sleep Calculator</a>
+          <a href="#sounds">Gentle Wake &amp; Nap</a>
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#plus">Smart Sleep+</a>
+          <a href="changelog">Changelog</a>
+          <a href="translations">Translations</a>
+          <a href="privacy">Privacy Policy</a>
+          <a href="terms">Terms of Service</a>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.lkonlesoft.smartsleep" target="_blank" rel="noopener noreferrer">
+            Download on Google Play
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Material 3 Expressive · Android App (v0.8.3)</span>
+            <h1>
+              Wake up refreshed between
+              <span class="hero-gradient-text">sleep cycles.</span>
+            </h1>
+            <p class="hero-lead">
+              A good day starts with a good sleep. Smart Sleep calculates your ideal bedtime or wake-up time across 5–6 complete cycles, plays calming nature sounds, times power naps, and wakes you up gently—completely offline.
+            </p>
+
+            <div class="hero-actions">
+              <a class="play-badge-link" href="https://play.google.com/store/apps/details?id=com.lkonlesoft.smartsleep&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1" target="_blank" rel="noopener noreferrer" aria-label="Get Smart Sleep on Google Play">
+                <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="54">
+              </a>
+              <a class="btn btn-secondary" href="#calculator">Try Web Calculator</a>
+              <a class="btn btn-ghost" href="https://youtu.be/sBpcxJuLwFI" target="_blank" rel="noopener noreferrer">
+                Watch Demo →
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat"><strong>100% Offline</strong><span>No internet required</span></div>
+              <div class="hero-stat"><strong>12 Languages</strong><span>Community localized</span></div>
+              <div class="hero-stat"><strong>Foldable &amp; Tablet</strong><span>Large-screen ready</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-phone-stack">
+              <div class="hero-shot hero-shot-back">
+                <img src="screenshots/p2.png" alt="Smart Sleep wake-up time calculator in dark theme" loading="eager">
+              </div>
+              <div class="hero-shot hero-shot-front">
+                <img src="screenshots/p1.png" alt="Smart Sleep bedtime calculator in light theme" loading="eager">
+              </div>
+              <div class="hero-floating-pill">
+                <span class="dot" aria-hidden="true"></span>
+                <div>
+                  <strong>5–6 Sleep Cycles</strong>
+                  <div style="font-size: 0.76rem; color: var(--text-muted);">90 min cycle + 15 min fall asleep</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Sleep Calculator -->
+      <section class="section section-alt" id="calculator">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow">Interactive Preview</span>
+            <h2>Try the Sleep Cycle Calculator</h2>
+            <p>
+              Calculate the best time to sleep or wake up right in your browser, using the same customizable cycle logic built into Smart Sleep.
+            </p>
+          </div>
+
+          <div class="calculator-shell">
+            <div class="calc-controls">
+              <div class="segmented" role="tablist" aria-label="Calculation mode">
+                <button type="button" role="tab" id="mode-bedtime" aria-selected="true" data-calc-mode="bedtime">
+                  I want to wake up at
+                </button>
+                <button type="button" role="tab" id="mode-wakeup" aria-selected="false" data-calc-mode="wakeup">
+                  I want to sleep at
+                </button>
+              </div>
+
+              <div class="calc-time-box">
+                <div class="calc-label-row">
+                  <label for="calc-time-input" id="calc-time-label">Target wake-up time</label>
+                  <button type="button" class="chip-btn" id="calc-now-btn">Use current time</button>
+                </div>
+                <div class="time-input-wrap">
+                  <input type="time" id="calc-time-input" class="time-input" value="06:30">
+                </div>
+              </div>
+
+              <div class="calc-sliders">
+                <div class="slider-card">
+                  <header>
+                    <span>Cycle length</span>
+                    <strong id="cycle-len-val">90 min</strong>
+                  </header>
+                  <input type="range" id="cycle-len-input" min="60" max="120" step="5" value="90" aria-label="Sleep cycle length in minutes">
+                </div>
+
+                <div class="slider-card">
+                  <header>
+                    <span>Fall asleep time</span>
+                    <strong id="fall-asleep-val">15 min</strong>
+                  </header>
+                  <input type="range" id="fall-asleep-input" min="0" max="45" step="5" value="15" aria-label="Time to fall asleep in minutes">
+                </div>
+              </div>
+
+              <p class="calc-tip" id="calc-tip">
+                You need <strong>15 minutes</strong> to fall asleep. We included that time when calculating your results.
+              </p>
+            </div>
+
+            <div class="calc-results-panel">
+              <p class="calc-results-summary" id="calc-results-summary">
+                To wake up refreshed at <strong>06:30</strong>, aim to go to bed at one of these times:
+              </p>
+              <div class="cycle-grid" id="cycle-results" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gentle Wake Audio Preview + Nap & Dream Screen -->
+      <section class="section" id="sounds">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Audio &amp; Rest Experience</span>
+            <h2>Gentle Wake, Power Naps &amp; Dream Screen</h2>
+            <p>
+              Sample the real Gentle Wake soundscapes from the app, or explore tools built to help you drift off faster and wake up calmly.
+            </p>
+          </div>
+
+          <div class="experience-grid">
+            <div class="card">
+              <h3>Preview Gentle Wake Sounds</h3>
+              <p style="color: var(--text-muted); font-size: 0.94rem; margin-top: 6px;">
+                Gentle Wake begins softly ahead of your set alarm with natural bird chirping and soothing tones that gradually increase in volume before your main alarm rings.
+              </p>
+
+              <div class="sound-list" id="sound-list">
+                <div class="sound-row" data-sound-src="gwsounds/gwsound1.mp3">
+                  <button type="button" class="play-btn" aria-label="Play Dawn Chorus">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                  </button>
+                  <div class="sound-info">
+                    <div class="sound-title-row">
+                      <strong>Dawn Chorus</strong>
+                      <span class="sound-tag">Built-in</span>
+                    </div>
+                    <div class="sound-sub">Soft morning bird song · gwsound1</div>
+                  </div>
+                  <div class="sound-progress-wrap">
+                    <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="sound-time">0:00</span>
+                  </div>
+                </div>
+
+                <div class="sound-row" data-sound-src="gwsounds/gwsound2.mp3">
+                  <button type="button" class="play-btn" aria-label="Play Woodland Morning">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                  </button>
+                  <div class="sound-info">
+                    <div class="sound-title-row">
+                      <strong>Woodland Morning</strong>
+                      <span class="sound-tag">Built-in</span>
+                    </div>
+                    <div class="sound-sub">Calm forest ambience · gwsound2</div>
+                  </div>
+                  <div class="sound-progress-wrap">
+                    <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="sound-time">0:00</span>
+                  </div>
+                </div>
+
+                <div class="sound-row" data-sound-src="gwsounds/gwsound3.mp3">
+                  <button type="button" class="play-btn" aria-label="Play Sunlit Meadow">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                  </button>
+                  <div class="sound-info">
+                    <div class="sound-title-row">
+                      <strong>Sunlit Meadow</strong>
+                      <span class="sound-tag">Smart Sleep+</span>
+                    </div>
+                    <div class="sound-sub">Extra gentle progression · gwsound3</div>
+                  </div>
+                  <div class="sound-progress-wrap">
+                    <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="sound-time">0:00</span>
+                  </div>
+                </div>
+
+                <div class="sound-row" data-sound-src="gwsounds/gwsound4.mp3">
+                  <button type="button" class="play-btn" aria-label="Play Coastal Breeze">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                  </button>
+                  <div class="sound-info">
+                    <div class="sound-title-row">
+                      <strong>Coastal Breeze</strong>
+                      <span class="sound-tag">Smart Sleep+</span>
+                    </div>
+                    <div class="sound-sub">Extra gentle progression · gwsound4</div>
+                  </div>
+                  <div class="sound-progress-wrap">
+                    <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="sound-time">0:00</span>
+                  </div>
+                </div>
+
+                <div class="sound-row" data-sound-src="gwsounds/gwsound5.mp3">
+                  <button type="button" class="play-btn" aria-label="Play First Light">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+                  </button>
+                  <div class="sound-info">
+                    <div class="sound-title-row">
+                      <strong>First Light</strong>
+                      <span class="sound-tag">Smart Sleep+</span>
+                    </div>
+                    <div class="sound-sub">Extra gentle progression · gwsound5</div>
+                  </div>
+                  <div class="sound-progress-wrap">
+                    <div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <span class="sound-time">0:00</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nap-stack">
+              <div class="card mini-feature-card">
+                <div>
+                  <span class="nap-dial-pill">20 min · Power Nap</span>
+                  <h3 style="margin-top: 14px;">Boost Alertness with Nap</h3>
+                  <p style="color: var(--text-muted); font-size: 0.93rem;">
+                    A 20-minute nap lets you get restorative light sleep without entering deep sleep grogginess. Supports Live Updates (Android 16 QPR3+) and optional Do Not Disturb mode.
+                  </p>
+                </div>
+                <a href="nap" style="font-weight: 600; font-size: 0.92rem;">Read about Nap Timer →</a>
+              </div>
+
+              <div class="card mini-feature-card is-dark-card">
+                <div>
+                  <span class="eyebrow" style="background: rgba(255,255,255,0.1); color: #f3efe8;">Dream Screen</span>
+                  <h3>Deep Darkness Player View</h3>
+                  <p style="font-size: 0.93rem;">
+                    Dims your screen into a pitch-black AMOLED or Artwork ambiance showing only the active track and sleep timer—interactive even on your lockscreen.
+                  </p>
+                </div>
+                <a href="sounds" style="color: #8ab8ff; font-weight: 600; font-size: 0.92rem;">Explore Sleep Sounds →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Bento Grid -->
+      <section class="section section-alt" id="features">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow">Everything You Need</span>
+            <h2>Designed for Better Nights and Brighter Mornings</h2>
+            <p>
+              Built with Jetpack Compose and Material 3 Expressive so every interaction feels smooth, fast, and distraction-free.
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              </div>
+              <h3>Sleep Cycle Calculator</h3>
+              <p>Find ideal bedtimes or wake-up times with cycle breakdowns, Auto-Sync Time, and customizable cycle &amp; fall-asleep durations.</p>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+              </div>
+              <h3>Relaxation &amp; Nature Sounds</h3>
+              <p>Fall asleep faster to white noise, rain, campfire, creek, or lullabies—complete with a configurable stop timer.</p>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon warm" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M5 3 2 6M22 6l-3-3"></path></svg>
+              </div>
+              <h3>Built-in Alarm &amp; Gentle Wake</h3>
+              <p>Schedule alarms straight from calculation results with pause-date ranges, compact/default views, and gradual volume fade-in.</p>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon success" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"></path></svg>
+              </div>
+              <h3>Nap Timer &amp; Widget</h3>
+              <p>Circular dial presets, live countdown notification updates (Android 16 QPR3+), home screen widget, and optional DND mode.</p>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M9 3v18"></path></svg>
+              </div>
+              <h3>Material You &amp; Themes</h3>
+              <p>Dynamic Material You colors (Android 12+), themed app icons (Android 13+), floating navigation bar, and curated light/dark palettes.</p>
+            </article>
+
+            <article class="bento-card">
+              <div class="bento-icon accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="M12 4v16"></path></svg>
+              </div>
+              <h3>Large Screens &amp; Offline</h3>
+              <p>Adaptive layouts for tablets and foldables, plus 100% offline core functionality—no account or internet connection needed.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots & Themes -->
+      <section class="section" id="screenshots">
+        <div class="container">
+          <div class="gallery-toolbar">
+            <div class="section-header" style="margin-bottom: 0;">
+              <span class="eyebrow">App Gallery</span>
+              <h2>Built for Phones, Foldables &amp; Tablets</h2>
+              <p>Click any screenshot to inspect it full-size.</p>
+            </div>
+
+            <div class="tab-pills" role="tablist" aria-label="Device form factor screenshots">
+              <button type="button" role="tab" aria-selected="true" data-gallery-tab="phone">Phone</button>
+              <button type="button" role="tab" aria-selected="false" data-gallery-tab="foldable">Foldable &amp; Tablet</button>
+            </div>
+          </div>
+
+          <div class="screenshot-strip" id="gallery-phone">
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p1.png" data-lightbox-title="Bedtime Calculator &amp; Cycle Details">
+              <img src="screenshots/p1.png" alt="Smart Sleep bedtime calculator screen" loading="lazy">
+              <div class="shot-caption">Bedtime Calculator</div>
+            </button>
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p2.png" data-lightbox-title="Wake-up Calculator (Dark Theme)">
+              <img src="screenshots/p2.png" alt="Smart Sleep wake-up calculator dark screen" loading="lazy">
+              <div class="shot-caption">Wake-up Calculator</div>
+            </button>
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p3.png" data-lightbox-title="Sleep Sounds Library &amp; Player">
+              <img src="screenshots/p3.png" alt="Smart Sleep sounds library and player" loading="lazy">
+              <div class="shot-caption">Sleep Sounds</div>
+            </button>
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p4.png" data-lightbox-title="Circular Power Nap Timer">
+              <img src="screenshots/p4.png" alt="Smart Sleep nap timer screen" loading="lazy">
+              <div class="shot-caption">Nap Timer</div>
+            </button>
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p5.png" data-lightbox-title="Dream Screen — Deep Darkness View">
+              <img src="screenshots/p5.png" alt="Smart Sleep Dream Screen mode" loading="lazy">
+              <div class="shot-caption">Dream Screen</div>
+            </button>
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p6.png" data-lightbox-title="In-app Alarm &amp; Pause Schedules">
+              <img src="screenshots/p6.png" alt="Smart Sleep in-app alarm screen" loading="lazy">
+              <div class="shot-caption">In-app Alarm</div>
+            </button>
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p7.png" data-lightbox-title="Light &amp; Dark Theme Palettes">
+              <img src="screenshots/p7.png" alt="Smart Sleep theme selector" loading="lazy">
+              <div class="shot-caption">Custom Themes</div>
+            </button>
+          </div>
+
+          <div class="screenshot-strip" id="gallery-foldable" hidden>
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/f1.png" data-lightbox-title="Foldable Cover Screen Calculator">
+              <img src="screenshots/f1.png" alt="Smart Sleep on foldable cover display" loading="lazy">
+              <div class="shot-caption">Cover Display</div>
+            </button>
+            <button type="button" class="shot-card shot-wide" data-lightbox-src="screenshots/f2.png" data-lightbox-title="Foldable Dual-Pane Experience">
+              <img src="screenshots/f2.png" alt="Smart Sleep unfolded large screen layout" loading="lazy">
+              <div class="shot-caption">Large Screen Sleep</div>
+            </button>
+            <button type="button" class="shot-card shot-wide" data-lightbox-src="screenshots/f3.png" data-lightbox-title="Navigation Rail Sound Player">
+              <img src="screenshots/f3.png" alt="Smart Sleep sound player on foldable screen" loading="lazy">
+              <div class="shot-caption">Sound Player</div>
+            </button>
+            <button type="button" class="shot-card shot-wide" data-lightbox-src="screenshots/f4.png" data-lightbox-title="Foldable Nap Timer">
+              <img src="screenshots/f4.png" alt="Smart Sleep nap timer on foldable screen" loading="lazy">
+              <div class="shot-caption">Foldable Nap</div>
+            </button>
+            <button type="button" class="shot-card shot-wide" data-lightbox-src="screenshots/f5.png" data-lightbox-title="Large Screen Alarm Management">
+              <img src="screenshots/f5.png" alt="Smart Sleep alarm screen on foldable" loading="lazy">
+              <div class="shot-caption">Large Screen Alarm</div>
+            </button>
+          </div>
+
+          <div class="theme-swatches">
+            <div>
+              <strong style="font-family: var(--font-display); font-size: 1.05rem;">Curated Theme Palettes</strong>
+              <div style="font-size: 0.88rem; color: var(--text-muted);">Available in both Light and Dark modes, plus Material You</div>
+            </div>
+            <div class="swatch-row">
+              <span class="swatch-pill"><span class="swatch-dots"><i style="background:#1c1b18"></i><i style="background:#7a746b"></i><i style="background:#f3efe8"></i></span>Monochrome</span>
+              <span class="swatch-pill"><span class="swatch-dots"><i style="background:#1b3b4b"></i><i style="background:#3a7ca5"></i><i style="background:#dbeafe"></i></span>Nordic Frost</span>
+              <span class="swatch-pill"><span class="swatch-dots"><i style="background:#4c1d95"></i><i style="background:#8b5cf6"></i><i style="background:#ede9fe"></i></span>Starlight</span>
+              <span class="swatch-pill"><span class="swatch-dots"><i style="background:#3f6259"></i><i style="background:#991b1b"></i><i style="background:#f5f0e6"></i></span>Dream</span>
+              <span class="swatch-pill"><span class="swatch-dots"><i style="background:#3b5998"></i><i style="background:#7eb2dd"></i><i style="background:#dff2fe"></i></span>Hope</span>
+              <span class="swatch-pill"><span class="swatch-dots"><i style="background:#6d3b5e"></i><i style="background:#d9a066"></i><i style="background:#f7e8d0"></i></span>Vintage</span>
+              <span class="swatch-pill"><span class="swatch-dots"><i style="background:#1f2430"></i><i style="background:#9e2a6b"></i><i style="background:#f59e0b"></i></span>Retro</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Free vs Smart Sleep+ -->
+      <section class="section section-alt" id="plus">
+        <div class="container">
+          <div class="section-header centered">
+            <span class="eyebrow">Simple One-Time Upgrade</span>
+            <h2>Free Forever, or Unlock Smart Sleep+</h2>
+            <p>
+              Core sleep calculation, sounds, nap timer, and alarms are completely free. Upgrade once—no subscription—to unlock everything.
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="tier-card">
+              <div class="tier-head">
+                <div>
+                  <h3>Smart Sleep</h3>
+                  <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">Essential daily sleep tools</p>
+                </div>
+                <span class="tier-tag">Free</span>
+              </div>
+
+              <ul class="check-list">
+                <li>Sleep cycle calculator (bedtime &amp; wake-up time)</li>
+                <li>Customizable cycle duration &amp; fall-asleep time</li>
+                <li>Relaxing sleep sounds &amp; stop timer</li>
+                <li>Nap timer with presets &amp; Live Updates</li>
+                <li>Full in-app alarm &amp; Gentle Wake</li>
+                <li>Light, Dark, Material You &amp; floating navigation bar</li>
+                <li>Offline support across 12 languages</li>
+              </ul>
+            </div>
+
+            <div class="tier-card is-plus">
+              <div class="tier-head">
+                <div>
+                  <h3>Smart Sleep+</h3>
+                  <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem;">One-time payment · Lifetime updates</p>
+                </div>
+                <span class="tier-tag">No Subscription</span>
+              </div>
+
+              <ul class="check-list">
+                <li>Do Not Disturb mode for Nap &amp; Dream Screen (AMOLED / Artwork)</li>
+                <li>Extra sleep &amp; relaxation tracks + import your own custom sounds</li>
+                <li>320 kbps best audio quality for Sound Recorder</li>
+                <li>3 extra Gentle Wake sounds &amp; 5–60 min customizable Gentle Time</li>
+                <li>Remember last played sound, stop timer &amp; volume booster</li>
+                <li>Quick actions on calculation results &amp; direct reverse calculation</li>
+                <li>5+ extra app themes, live theme preview, custom alarm defaults &amp; ads-free</li>
+              </ul>
+
+              <div style="margin-top: auto; padding-top: 8px;">
+                <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.lkonlesoft.smartsleep" target="_blank" rel="noopener noreferrer">
+                  Get Smart Sleep on Google Play
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages & Community -->
+      <section class="section" id="community">
+        <div class="container">
+          <div class="community-box">
+            <div>
+              <span class="eyebrow">Global &amp; Open Community</span>
+              <h2 style="font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 12px;">
+                Available in 12 Languages
+              </h2>
+              <p style="color: var(--text-muted); margin: 0;">
+                Smart Sleep is translated with help from the community. Want to improve a translation or add your language? Check our translation guide.
+              </p>
+
+              <div class="lang-chips" aria-label="Supported languages">
+                <span class="lang-chip">English</span>
+                <span class="lang-chip">Deutsch</span>
+                <span class="lang-chip">Español</span>
+                <span class="lang-chip">Français</span>
+                <span class="lang-chip">Italiano</span>
+                <span class="lang-chip">日本語</span>
+                <span class="lang-chip">한국어</span>
+                <span class="lang-chip">Nederlands</span>
+                <span class="lang-chip">Português</span>
+                <span class="lang-chip">Русский</span>
+                <span class="lang-chip">Tiếng Việt</span>
+                <span class="lang-chip">中文</span>
+              </div>
+            </div>
+
+            <div class="community-links">
+              <a class="action-tile" href="changelog">
+                <div>
+                  <strong>Latest Changelog (v0.8.3)</strong>
+                  <span>See new themes, UI refinements &amp; fixes</span>
+                </div>
+                <span>→</span>
+              </a>
+              <a class="action-tile" href="translations">
+                <div>
+                  <strong>Contribute Translations</strong>
+                  <span>View string structure &amp; ISO guidelines</span>
+                </div>
+                <span>→</span>
+              </a>
+              <a class="action-tile" href="https://github.com/ClearAll2/SmartSleepApp/issues/new" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Found a Bug or Idea?</strong>
+                  <span>Open an issue on GitHub</span>
+                </div>
+                <span>↗</span>
+              </a>
+              <a class="action-tile" href="https://paypal.me/clearall2?country.x=VN&locale.x=en_US" target="_blank" rel="noopener noreferrer">
+                <div>
+                  <strong>Support Development</strong>
+                  <span>Buy the developer a coffee via PayPal</span>
+                </div>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+      <div class="lightbox-inner">
+        <img id="lightbox-img" src="" alt="">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <img src="icon-playstore.png" alt="Smart Sleep icon" width="32" height="32" class="brand-icon">
+            <span class="brand-text">
+              <strong>Smart Sleep</strong>
+              <span>Sleep better · Work better</span>
+            </span>
+          </a>
+          <p class="footer-note">
+            Privacy-first Android sleep cycle calculator, calming sleep sounds, nap timer, and gentle in-app alarm. Zero website cookies or tracking.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3>App</h3>
+          <ul>
+            <li><a href="#calculator">Sleep Calculator</a></li>
+            <li><a href="#sounds">Gentle Wake</a></li>
+            <li><a href="nap">Power Nap</a></li>
+            <li><a href="sounds">Sleep Sounds</a></li>
+            <li><a href="changelog">Changelog</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Community</h3>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=com.lkonlesoft.smartsleep" target="_blank" rel="noopener noreferrer">Google Play Store</a></li>
+            <li><a href="https://youtu.be/sBpcxJuLwFI" target="_blank" rel="noopener noreferrer">Video Demo</a></li>
+            <li><a href="translations">Help Translate</a></li>
+            <li><a href="https://github.com/ClearAll2/SmartSleepApp/issues/new" target="_blank" rel="noopener noreferrer">Report a Bug</a></li>
+            <li><a href="https://paypal.me/clearall2?country.x=VN&locale.x=en_US" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Legal &amp; Credits</h3>
+          <ul>
+            <li><a href="privacy">Privacy Policy</a></li>
+            <li><a href="terms">Terms of Service</a></li>
+            <li><a href="mailto:lkonle@proton.me">lkonle@proton.me</a></li>
+            <li><a href="https://pixabay.com/" target="_blank" rel="noopener noreferrer">Sounds: Pixabay</a></li>
+            <li><a href="https://www.flaticon.com/" target="_blank" rel="noopener noreferrer">Icons: Flaticon</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <span>© 2026 <a href="mailto:lkonle@proton.me">LKONLE</a>. Published on Google Play.</span>
+        <span>Hosted on GitHub Pages · No cookies used</span>
+      </div>
+    </footer>
+
+    <script src="assets/js/app.js" defer></script>
+  </body>
+</html>

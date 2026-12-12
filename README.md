@@ -30,7 +30,7 @@ Smart Sleep can calculate sleep cycle so you can estimate the time you need to g
 </p>
 
 ## Demo
-Watch [demo](https://youtu.be/s382DU-VxZ0)
+Watch [demo](https://youtu.be/sBpcxJuLwFI)
 
 ## Features
 - Calculate sleep cycles and optimal sleep times.
