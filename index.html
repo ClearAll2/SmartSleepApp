@@ -411,66 +411,206 @@
             <div class="section-header" style="margin-bottom: 0;">
               <span class="eyebrow">App Gallery</span>
               <h2>Built for Phones, Foldables &amp; Tablets</h2>
-              <p>Click any screenshot to inspect it full-size.</p>
+              <p>Slide through the gallery or click any screenshot to inspect and browse full-size.</p>
             </div>
 
-            <div class="tab-pills" role="tablist" aria-label="Device form factor screenshots">
-              <button type="button" role="tab" aria-selected="true" data-gallery-tab="phone">Phone</button>
-              <button type="button" role="tab" aria-selected="false" data-gallery-tab="foldable">Foldable &amp; Tablet</button>
+            <div class="gallery-controls">
+              <div class="tab-pills" role="tablist" aria-label="Device form factor screenshots">
+                <button type="button" role="tab" aria-selected="true" data-gallery-tab="phone">Phone</button>
+                <button type="button" role="tab" aria-selected="false" data-gallery-tab="foldable">Foldable &amp; Tablet</button>
+              </div>
+              <div class="carousel-nav" aria-label="Slide screenshots">
+                <button type="button" class="icon-btn carousel-prev" id="gallery-prev" aria-label="Previous screenshots">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+                </button>
+                <button type="button" class="icon-btn carousel-next" id="gallery-next" aria-label="Next screenshots">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="screenshot-strip" id="gallery-phone">
-            <button type="button" class="shot-card" data-lightbox-src="screenshots/p1.png" data-lightbox-title="Bedtime Calculator &amp; Cycle Details">
-              <img src="screenshots/p1.png" alt="Smart Sleep bedtime calculator screen" loading="lazy">
-              <div class="shot-caption">Bedtime Calculator</div>
+          <div class="screenshot-carousel" id="gallery-phone" data-gallery-group="phone">
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p1.png" data-lightbox-title="Bedtime Calculator — 6 Sleep Cycles &amp; Breakdown">
+              <div class="shot-media">
+                <img src="screenshots/p1.png" alt="Smart Sleep bedtime calculator screen" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Bedtime Calculator</strong>
+                  <span>Optimal sleep times</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card" data-lightbox-src="screenshots/p2.png" data-lightbox-title="Wake-up Calculator (Dark Theme)">
-              <img src="screenshots/p2.png" alt="Smart Sleep wake-up calculator dark screen" loading="lazy">
-              <div class="shot-caption">Wake-up Calculator</div>
+
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p2.png" data-lightbox-title="Wake-up Calculator — Dark Theme">
+              <div class="shot-media">
+                <img src="screenshots/p2.png" alt="Smart Sleep wake-up calculator dark screen" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Wake-up Calculator</strong>
+                  <span>Dark Mode &amp; Details</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card" data-lightbox-src="screenshots/p3.png" data-lightbox-title="Sleep Sounds Library &amp; Player">
-              <img src="screenshots/p3.png" alt="Smart Sleep sounds library and player" loading="lazy">
-              <div class="shot-caption">Sleep Sounds</div>
+
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p3.png" data-lightbox-title="Sleep Sounds — Library &amp; Ambient Player">
+              <div class="shot-media">
+                <img src="screenshots/p3.png" alt="Smart Sleep sounds library and player" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Sleep Sounds</strong>
+                  <span>Nature &amp; White Noise</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card" data-lightbox-src="screenshots/p4.png" data-lightbox-title="Circular Power Nap Timer">
-              <img src="screenshots/p4.png" alt="Smart Sleep nap timer screen" loading="lazy">
-              <div class="shot-caption">Nap Timer</div>
+
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p4.png" data-lightbox-title="Power Nap — Circular Dial &amp; Presets">
+              <div class="shot-media">
+                <img src="screenshots/p4.png" alt="Smart Sleep nap timer screen" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Nap Timer</strong>
+                  <span>Boost Alertness</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card" data-lightbox-src="screenshots/p5.png" data-lightbox-title="Dream Screen — Deep Darkness View">
-              <img src="screenshots/p5.png" alt="Smart Sleep Dream Screen mode" loading="lazy">
-              <div class="shot-caption">Dream Screen</div>
+
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p5.png" data-lightbox-title="Dream Screen — Deep Darkness Player View">
+              <div class="shot-media">
+                <img src="screenshots/p5.png" alt="Smart Sleep Dream Screen mode" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Dream Screen</strong>
+                  <span>AMOLED &amp; Lockscreen</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card" data-lightbox-src="screenshots/p6.png" data-lightbox-title="In-app Alarm &amp; Pause Schedules">
-              <img src="screenshots/p6.png" alt="Smart Sleep in-app alarm screen" loading="lazy">
-              <div class="shot-caption">In-app Alarm</div>
+
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p6.png" data-lightbox-title="In-app Alarm — Custom Schedules &amp; Pause Dates">
+              <div class="shot-media">
+                <img src="screenshots/p6.png" alt="Smart Sleep in-app alarm screen" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>In-app Alarm</strong>
+                  <span>Pause Dates &amp; Gentle Wake</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card" data-lightbox-src="screenshots/p7.png" data-lightbox-title="Light &amp; Dark Theme Palettes">
-              <img src="screenshots/p7.png" alt="Smart Sleep theme selector" loading="lazy">
-              <div class="shot-caption">Custom Themes</div>
+
+            <button type="button" class="shot-card" data-lightbox-src="screenshots/p7.png" data-lightbox-title="Custom Themes — Material 3 Expressive Palettes">
+              <div class="shot-media">
+                <img src="screenshots/p7.png" alt="Smart Sleep theme selector" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Custom Themes</strong>
+                  <span>Light &amp; Dark Palettes</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
           </div>
 
-          <div class="screenshot-strip" id="gallery-foldable" hidden>
-            <button type="button" class="shot-card" data-lightbox-src="screenshots/f1.png" data-lightbox-title="Foldable Cover Screen Calculator">
-              <img src="screenshots/f1.png" alt="Smart Sleep on foldable cover display" loading="lazy">
-              <div class="shot-caption">Cover Display</div>
+          <div class="screenshot-carousel is-foldable" id="gallery-foldable" data-gallery-group="foldable" hidden>
+            <button type="button" class="shot-card shot-foldable" data-lightbox-src="screenshots/f1.png" data-lightbox-title="Foldable Cover Display — Wake-up Calculator">
+              <div class="shot-media shot-media-foldable">
+                <img src="screenshots/f1.png" alt="Smart Sleep on foldable cover display" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Cover Display</strong>
+                  <span>Quick Wake-up Times</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card shot-wide" data-lightbox-src="screenshots/f2.png" data-lightbox-title="Foldable Dual-Pane Experience">
-              <img src="screenshots/f2.png" alt="Smart Sleep unfolded large screen layout" loading="lazy">
-              <div class="shot-caption">Large Screen Sleep</div>
+
+            <button type="button" class="shot-card shot-foldable" data-lightbox-src="screenshots/f2.png" data-lightbox-title="Unfolded Sleep Calculator — Two-Column Cycle Grid">
+              <div class="shot-media shot-media-foldable">
+                <img src="screenshots/f2.png" alt="Smart Sleep unfolded large screen layout" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Wake Up Refreshed</strong>
+                  <span>Two-Column Cycle Grid</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card shot-wide" data-lightbox-src="screenshots/f3.png" data-lightbox-title="Navigation Rail Sound Player">
-              <img src="screenshots/f3.png" alt="Smart Sleep sound player on foldable screen" loading="lazy">
-              <div class="shot-caption">Sound Player</div>
+
+            <button type="button" class="shot-card shot-foldable" data-lightbox-src="screenshots/f3.png" data-lightbox-title="Large Screen Sounds — Calming Player &amp; Navigation Rail">
+              <div class="shot-media shot-media-foldable">
+                <img src="screenshots/f3.png" alt="Smart Sleep sound player on foldable screen" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Your Sleep, Your Rhythm</strong>
+                  <span>Calming Sounds Player</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card shot-wide" data-lightbox-src="screenshots/f4.png" data-lightbox-title="Foldable Nap Timer">
-              <img src="screenshots/f4.png" alt="Smart Sleep nap timer on foldable screen" loading="lazy">
-              <div class="shot-caption">Foldable Nap</div>
+
+            <button type="button" class="shot-card shot-foldable" data-lightbox-src="screenshots/f4.png" data-lightbox-title="Foldable Nap Timer — Circular Dial &amp; Presets">
+              <div class="shot-media shot-media-foldable">
+                <img src="screenshots/f4.png" alt="Smart Sleep nap timer on foldable screen" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Rest Smarter With a Nap</strong>
+                  <span>Circular Dial &amp; Presets</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
-            <button type="button" class="shot-card shot-wide" data-lightbox-src="screenshots/f5.png" data-lightbox-title="Large Screen Alarm Management">
-              <img src="screenshots/f5.png" alt="Smart Sleep alarm screen on foldable" loading="lazy">
-              <div class="shot-caption">Large Screen Alarm</div>
+
+            <button type="button" class="shot-card shot-foldable" data-lightbox-src="screenshots/f5.png" data-lightbox-title="Large Screen Alarm — Multi-Column Routine Manager">
+              <div class="shot-media shot-media-foldable">
+                <img src="screenshots/f5.png" alt="Smart Sleep alarm screen on foldable" loading="lazy">
+              </div>
+              <div class="shot-footer">
+                <div class="shot-meta">
+                  <strong>Keep Your Sleep Routine</strong>
+                  <span>Adaptive Alarm Grid</span>
+                </div>
+                <span class="shot-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                </span>
+              </div>
             </button>
           </div>
 
@@ -619,10 +759,24 @@
 
     <!-- Lightbox Modal -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
       <div class="lightbox-inner">
-        <img id="lightbox-img" src="" alt="">
-        <div class="lightbox-caption" id="lightbox-caption"></div>
+        <div class="lightbox-stage">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <div class="lightbox-bar">
+          <div class="lightbox-caption" id="lightbox-caption"></div>
+          <div class="lightbox-actions">
+            <button type="button" class="lightbox-btn" id="lightbox-prev" aria-label="Previous screenshot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+            </button>
+            <button type="button" class="lightbox-btn" id="lightbox-next" aria-label="Next screenshot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+            </button>
+            <button type="button" class="lightbox-btn" id="lightbox-close" aria-label="Close preview">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
